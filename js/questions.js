@@ -231,74 +231,74 @@ const seccionesEncuesta = [
     {
         id: "propuestas",
         titulo: "Propuestas de iniciativas",
-        descripcion: "¿Qué iniciativa, obra o proyecto le gustaría que se desarrollara en Olmué en las siguientes áreas? Indique una propuesta por tema, en los que sean de su interés.",
+        descripcion: "¿Qué iniciativa, obra o proyecto le gustaría que se desarrollara en Olmué en las siguientes áreas? Complete todas las preguntas. Si no tiene una iniciativa que proponer para alguna temática, escriba N en el campo correspondiente.",
 
         preguntas: [
             {
                 id: "P11",
                 texto: "Participación",
                 tipo: "texto_largo",
-                obligatoria: false
+                obligatoria: true
             },
             {
                 id: "P12",
                 texto: "Medio Ambiente",
                 tipo: "texto_largo",
-                obligatoria: false
+                obligatoria: true
             },
             {
                 id: "P13",
                 texto: "Educación",
                 tipo: "texto_largo",
-                obligatoria: false
+                obligatoria: true
             },
             {
                 id: "P14",
                 texto: "Cultura",
                 tipo: "texto_largo",
-                obligatoria: false
+                obligatoria: true
             },
             {
                 id: "P15",
                 texto: "Salud",
                 tipo: "texto_largo",
-                obligatoria: false
+                obligatoria: true
             },
             {
                 id: "P16",
                 texto: "Desarrollo Social",
                 tipo: "texto_largo",
-                obligatoria: false
+                obligatoria: true
             },
             {
                 id: "P17",
                 texto: "Economía Local",
                 tipo: "texto_largo",
-                obligatoria: false
+                obligatoria: true
             },
             {
                 id: "P18",
                 texto: "Gestión Municipal",
                 tipo: "texto_largo",
-                obligatoria: false
+                obligatoria: true
             },
             {
                 id: "P19",
                 texto: "Infraestructura",
                 tipo: "texto_largo",
-                obligatoria: false
+                obligatoria: true
             },
             {
                 id: "P20",
                 texto: "Vivienda",
                 tipo: "texto_largo",
-                obligatoria: false
+                obligatoria: true
             },
             {
                 id: "P21",
                 texto: "Seguridad",
                 tipo: "texto_largo",
-                obligatoria: false
+                obligatoria: true
             }
         ]
     }
