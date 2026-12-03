@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Encuesta ciudadana para la actualización del PLADECO de Olmué 2027-2031.">
+
+    <title>Encuesta PLADECO Olmué 2027–2031</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ======================================
+         BANNER PRINCIPAL
+    ======================================= -->
+
+    <header class="banner">
+
+        <div class="banner-overlay"></div>
+
+        <div class="banner-contenido">
+
+            <span class="banner-organizacion">
+                ILUSTRE MUNICIPALIDAD DE OLMUÉ
+            </span>
+
+            <h1>PLADECO 2027–2031</h1>
+
+            <h2>Tu opinión construye el futuro de Olmué</h2>
+
+            <p>Encuesta de participación ciudadana</p>
+
+        </div>
+
+    </header>
+
+
+    <!-- ======================================
+         CONTENIDO PRINCIPAL
+    ======================================= -->
+
+    <main class="contenedor-principal">
+
+        <!-- Introducción -->
+
+        <section class="tarjeta introduccion" id="mensaje-bienvenida">
+
+            <span class="etiqueta-seccion">
+                PARTICIPACIÓN CIUDADANA
+            </span>
+
+            <h2>Bienvenido/a</h2>
+
+            <p>
+                Estimado/a vecino/a, su opinión es fundamental para orientar
+                el plan de desarrollo comunal, sus inversiones y proyectos
+                para nuestra comuna durante los próximos años.
+            </p>
+
+            <p>
+                Le invitamos a responder esta encuesta.
+            </p>
+
+            <p class="nota-obligatoriedad">
+                Los campos marcados con (*) son obligatorios.
+            </p>
+
+        </section>
+
+
+        <!-- Formulario -->
+
+        <form id="encuesta-form" novalidate>
+
+            <!-- Indicador de progreso -->
+
+            <section class="progreso-contenedor">
+
+                <div class="progreso-informacion">
+                    <span id="progreso-seccion">Sección 1</span>
+                    <span id="progreso-porcentaje">0% completado</span>
+                </div>
+
+                <div class="progreso-barra">
+                    <div id="progreso-avance"></div>
+                </div>
+
+            </section>
+
+
+                        <!-- Preguntas generadas mediante JavaScript -->
+
+            <div id="contenedor-preguntas">
+
+                <!-- Aquí se cargarán las preguntas del formulario -->
+
+            </div>
+
+
+            <!-- Verificación de seguridad -->
+
+            <div class="turnstile-contenedor">
+                <div
+                    id="turnstile-widget"
+                    class="cf-turnstile"
+                    data-sitekey="0x4AAAAAAGeevlCrCJKh_o7z"
+                    data-size="flexible"
+                ></div>
+            </div>
+
+
+            <!-- Navegación -->
+
+            <div class="navegacion-formulario">
+
+                <button
+                    type="button"
+                    id="btn-anterior"
+                    class="boton boton-secundario"
+                    disabled
+                >
+                    Anterior
+                </button>
+
+                <button
+                    type="button"
+                    id="btn-siguiente"
+                    class="boton boton-principal"
+                >
+                    Siguiente
+                </button>
+
+                <button
+                    type="submit"
+                    id="btn-enviar"
+                    class="boton boton-principal"
+                    hidden
+                >
+                    Enviar respuestas
+                </button>
+
+            </div>
+
+        </form>
+
+
+<!-- MODAL DE VALIDACIÓN -->
+
+<div id="modal-validacion" class="modal-validacion" aria-hidden="true">
+    <div class="modal-contenido" role="alertdialog" aria-modal="true" aria-labelledby="modal-titulo">
+
+        <div class="modal-icono">
+            !
+        </div>
+
+        <h2 id="modal-titulo">Faltan respuestas</h2>
+
+        <p id="modal-mensaje">
+            Debes completar las preguntas obligatorias antes de continuar.
+        </p>
+
+        <button type="button" id="btn-cerrar-modal" class="boton-modal">
+            Entendido
+        </button>
+
+    </div>
+</div>
+
+<!-- ======================================
+     PANTALLA DE CONFIRMACIÓN
+======================================= -->
+
+<section id="pantalla-confirmacion" class="tarjeta confirmacion" hidden>
+
+    <div class="confirmacion-logo">
+        <img
+            src="assets/img/Logo Olmue.png"
+            alt="Ilustre Municipalidad de Olmué"
+        >
+    </div>
+
+    <div class="confirmacion-icono">
+        ✓
+    </div>
+
+    <span class="etiqueta-seccion">
+        PARTICIPACIÓN CIUDADANA
+    </span>
+
+    <h2>¡Gracias por participar!</h2>
+
+    <h3>PLADECO 2027–2031</h3>
+
+    <p>
+        Tu opinión ha sido recibida correctamente.
+    </p>
+
+    <p>
+        Gracias por dedicar tu tiempo a compartir tus ideas y propuestas.
+        Tu participación es fundamental para construir el futuro de Olmué.
+    </p>
+
+    <button
+        type="button"
+        id="btn-nueva-encuesta"
+        class="boton boton-principal"
+    >
+        Volver al inicio
+    </button>
+
+    <p class="confirmacion-nota">
+        Si deseas, puedes realizar una nueva encuesta.
+    </p>
+
+</section>
+
+
+    </main>
+
+
+    <!-- ======================================
+         PIE DE PÁGINA
+    ======================================= -->
+
+    <footer class="pie">
+
+        <p>Ilustre Municipalidad de Olmué</p>
+
+        <span>Actualización PLADECO 2027–2031</span>
+
+    </footer>
+
+
+    <!-- ======================================
+         JAVASCRIPT
+    ======================================= -->
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <script src="js/config.js"></script>
+    <script src="js/questions.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/form.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,750 @@
+
+/* ==========================================
+   ENCUESTA PLADECO OLMUÉ 2027–2031
+   Estilos generales
+========================================== */
+
+
+/* ------------------------------------------
+   VARIABLES
+------------------------------------------ */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+:root {
+    --azul-principal: #164E80;
+    --azul-secundario: #236DA5;
+    --azul-claro: #EAF2F9;
+    --azul-muy-claro: #F3F7FB;
+
+    --texto-principal: #26384A;
+    --texto-secundario: #647589;
+
+    --borde: #DCE5ED;
+    --blanco: #FFFFFF;
+
+    --sombra: 0 3px 14px rgba(20, 55, 85, 0.07);
+
+    --ancho-contenido: 780px;
+}
+
+
+/* ------------------------------------------
+   CONFIGURACIÓN GENERAL
+------------------------------------------ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+    background-color: var(--azul-muy-claro);
+    color: var(--texto-principal);
+    line-height: 1.6;
+}
+
+
+/* ------------------------------------------
+   BANNER PRINCIPAL
+------------------------------------------ */
+
+.banner {
+    position: relative;
+
+    width: 100%;
+    min-height: 290px;
+
+    background-image: url("../assets/img/FOTOBANNER.jpeg");
+    background-size: cover;
+    background-position: center 0%;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+.banner-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        120deg,
+        rgba(13, 55, 94, 0.88),
+        rgba(22, 78, 128, 0.76),
+        rgba(35, 109, 165, 0.62)
+    );
+}
+
+.banner-contenido {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: 1100px;
+
+    padding: 45px 25px;
+
+    text-align: center;
+    color: var(--blanco);
+}
+
+.banner-organizacion {
+    display: inline-block;
+
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    margin-bottom: 12px;
+    opacity: 0.9;
+}
+
+.banner-contenido h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: 1px;
+    line-height: 1.2;
+
+    margin-bottom: 10px;
+}
+
+.banner-contenido h2 {
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-weight: 500;
+
+    margin-bottom: 8px;
+}
+
+.banner-contenido p {
+    font-size: 0.95rem;
+    opacity: 0.9;
+}
+
+
+/* ------------------------------------------
+   CONTENEDOR PRINCIPAL
+------------------------------------------ */
+
+.contenedor-principal {
+    width: calc(100% - 32px);
+    max-width: var(--ancho-contenido);
+
+    margin: 32px auto 50px;
+}
+
+
+/* ------------------------------------------
+   TARJETAS
+------------------------------------------ */
+
+.tarjeta {
+    background-color: var(--blanco);
+
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+
+    padding: 26px 30px;
+
+    box-shadow: var(--sombra);
+    margin-bottom: 22px;
+}
+
+.etiqueta-seccion {
+    display: inline-block;
+
+    color: var(--azul-secundario);
+
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+
+    margin-bottom: 8px;
+}
+
+.introduccion h2 {
+    color: var(--azul-principal);
+    font-size: 1.45rem;
+
+    margin-bottom: 12px;
+}
+
+.introduccion p {
+    color: var(--texto-secundario);
+    font-size: 0.95rem;
+
+    margin-bottom: 10px;
+}
+
+.introduccion .nota-obligatoriedad {
+    color: var(--azul-secundario);
+    font-size: 0.82rem;
+    font-weight: 600;
+
+    margin-top: 18px;
+    margin-bottom: 0;
+}
+
+
+/* ------------------------------------------
+   INDICADOR DE PROGRESO
+------------------------------------------ */
+
+.progreso-contenedor {
+    margin: 25px 0 18px;
+}
+
+.progreso-informacion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    color: var(--texto-secundario);
+    font-size: 0.82rem;
+
+    margin-bottom: 8px;
+}
+
+#progreso-porcentaje {
+    color: var(--azul-principal);
+    font-weight: 700;
+}
+
+.progreso-barra {
+    width: 100%;
+    height: 7px;
+
+    background-color: #DCE6F0;
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+#progreso-avance {
+    width: 0%;
+    height: 100%;
+
+    background-color: var(--azul-secundario);
+    border-radius: 20px;
+
+    transition: width 0.3s ease;
+}
+
+
+/* ------------------------------------------
+   PREGUNTAS
+------------------------------------------ */
+
+#contenedor-preguntas {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.pregunta {
+    background-color: var(--blanco);
+
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+
+    padding: 22px 26px;
+
+    box-shadow: var(--sombra);
+}
+
+.pregunta h3 {
+    color: var(--texto-principal);
+
+    font-size: 0.98rem;
+    font-weight: 600;
+
+    margin-bottom: 14px;
+}
+
+.pregunta input[type="text"],
+.pregunta input[type="email"],
+.pregunta input[type="tel"],
+.pregunta textarea,
+.pregunta select {
+    width: 100%;
+
+    padding: 11px 13px;
+
+    border: 1px solid var(--borde);
+    border-radius: 7px;
+
+    background-color: var(--blanco);
+    color: var(--texto-principal);
+
+    font-family: inherit;
+    font-size: 0.92rem;
+
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.pregunta input:focus,
+.pregunta textarea:focus,
+.pregunta select:focus {
+    border-color: var(--azul-secundario);
+}
+
+.pregunta textarea {
+    min-height: 105px;
+    resize: vertical;
+}
+
+.pregunta-opciones {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.pregunta-opciones label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--texto-secundario);
+    font-size: 0.92rem;
+
+    cursor: pointer;
+}
+
+.pregunta-opciones input {
+    accent-color: var(--azul-secundario);
+    width: 16px;
+    height: 16px;
+}
+
+.obligatorio {
+    color: #C0392B;
+}
+
+
+/* ------------------------------------------
+   NAVEGACIÓN DEL FORMULARIO
+------------------------------------------ */
+
+.navegacion-formulario {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.boton {
+    border: none;
+    border-radius: 7px;
+
+    padding: 11px 24px;
+
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.boton:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.boton:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.boton-principal {
+    color: var(--blanco);
+    background-color: var(--azul-principal);
+}
+
+.boton-principal:hover:not(:disabled) {
+    background-color: #103B63;
+}
+
+.boton-secundario {
+    color: var(--azul-principal);
+    background-color: #E1ECF5;
+}
+
+.boton-secundario:hover:not(:disabled) {
+    background-color: #D1E1EF;
+}
+
+
+/* ------------------------------------------
+   PIE DE PÁGINA
+------------------------------------------ */
+
+.pie {
+    text-align: center;
+
+    padding: 22px 15px;
+
+    background-color: #E5EDF5;
+    color: var(--texto-secundario);
+
+    font-size: 0.82rem;
+}
+
+.pie span {
+    display: block;
+    font-size: 0.75rem;
+    margin-top: 3px;
+}
+
+
+/* ------------------------------------------
+   DISEÑO RESPONSIVE
+------------------------------------------ */
+
+@media (max-width: 600px) {
+
+    .banner {
+        min-height: 225px;
+    }
+
+    .banner-contenido {
+        padding: 35px 18px;
+    }
+
+    .banner-organizacion {
+        font-size: 0.65rem;
+        letter-spacing: 1.3px;
+    }
+
+    .contenedor-principal {
+        width: calc(100% - 22px);
+        margin-top: 18px;
+    }
+
+    .tarjeta {
+        padding: 21px 19px;
+    }
+
+    .pregunta {
+        padding: 19px;
+    }
+
+    .navegacion-formulario {
+        gap: 8px;
+    }
+
+    .boton {
+        padding: 11px 17px;
+        font-size: 0.85rem;
+    }
+}
+/* ==========================================
+   JERARQUÍA TIPOGRÁFICA — MONTSERRAT
+========================================== */
+
+/* Banner */
+
+.banner-organizacion {
+    font-weight: 700;
+}
+
+.banner-contenido h1 {
+    font-weight: 800;
+}
+
+.banner-contenido h2 {
+    font-weight: 500;
+}
+
+.banner-contenido p {
+    font-weight: 400;
+}
+
+/* Introducción */
+
+.introduccion h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.introduccion p {
+    font-size: 0.92rem;
+    font-weight: 400;
+}
+
+/* Preguntas */
+
+.pregunta h3 {
+    font-size: 0.96rem;
+    font-weight: 600;
+}
+
+/* Respuestas */
+
+.pregunta input,
+.pregunta textarea,
+.pregunta select,
+.pregunta-opciones label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 400;
+}
+
+/* Navegación */
+
+.boton {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+}
+
+/* Pie de página */
+
+.pie {
+    font-weight: 500;
+}
+
+/* ==========================================
+   SELECTORES DESPLEGABLES
+========================================== */
+
+.campo-select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background-color: #ffffff;
+    color: #334155;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 400;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.campo-select:focus {
+    outline: none;
+    border-color: var(--azul-secundario);
+    box-shadow: 0 0 0 3px rgba(35, 109, 165, 0.12);
+}
+
+#btn-anterior:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ==========================================
+   MODAL DE VALIDACIÓN
+========================================== */
+
+.modal-validacion {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(15, 35, 55, 0.58);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-validacion.activo {
+    display: flex;
+}
+
+.modal-contenido {
+    width: 100%;
+    max-width: 420px;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+    animation: modalEntrada 0.25s ease;
+}
+
+.modal-icono {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #FDECEC;
+    color: #D93025;
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.modal-contenido h2 {
+    margin-bottom: 10px;
+    color: var(--azul-principal);
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.modal-contenido p {
+    margin-bottom: 24px;
+    color: #64748b;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.boton-modal {
+    padding: 11px 28px;
+    border: none;
+    border-radius: 7px;
+    background: var(--azul-principal);
+    color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.boton-modal:hover {
+    background: var(--azul-secundario);
+}
+
+/* ==========================================
+   PREGUNTAS CON ERROR
+========================================== */
+
+.pregunta.error-validacion {
+    padding: 14px;
+    border: 1px solid #DC2626;
+    border-left: 5px solid #DC2626;
+    border-radius: 8px;
+    background: #FFF5F5;
+    animation: errorEntrada 0.25s ease;
+}
+
+.pregunta.error-validacion h3 {
+    color: #B91C1C;
+}
+
+.pregunta.error-validacion input:not([type="radio"]):not([type="checkbox"]),
+.pregunta.error-validacion textarea,
+.pregunta.error-validacion select {
+    border-color: #DC2626;
+}
+
+.pregunta.error-validacion .pregunta-opciones {
+    color: #B91C1C;
+}
+
+@keyframes modalEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes errorEntrada {
+    from {
+        background: #FECACA;
+    }
+    to {
+        background: #FFF5F5;
+    }
+}
+/* ======================================
+   PANTALLA DE CONFIRMACIÓN
+====================================== */
+
+#pantalla-confirmacion[hidden] {
+    display: none !important;
+}
+
+.confirmacion {
+    text-align: center;
+    padding: 45px 30px;
+    max-width: 720px;
+    margin: 35px auto;
+}
+
+.confirmacion-logo {
+    margin-bottom: 25px;
+}
+
+.confirmacion-logo img {
+    display: block;
+    width: 160px;
+    max-width: 60%;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+.confirmacion-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 22px;
+    border-radius: 50%;
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    font-size: 42px;
+    font-weight: 700;
+}
+
+.confirmacion h2 {
+    margin: 12px 0;
+    color: #263b53;
+    font-size: 2rem;
+}
+
+.confirmacion h3 {
+    margin: 0 0 25px;
+    color: #2e7d32;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.confirmacion p {
+    max-width: 540px;
+    margin: 12px auto;
+    line-height: 1.7;
+    color: #555;
+}
+
+.confirmacion .boton {
+    margin-top: 25px;
+}
+
+.confirmacion .confirmacion-nota {
+    margin-top: 18px;
+    font-size: 0.9rem;
+    color: #777;
+}
+
+@media (max-width: 600px) {
+    .confirmacion {
+        padding: 35px 20px;
+        margin: 20px auto;
+    }
+
+    .confirmacion h2 {
+        font-size: 1.65rem;
+    }
+
+    .confirmacion-icono {
+        width: 68px;
+        height: 68px;
+        font-size: 36px;
+    }
+}
