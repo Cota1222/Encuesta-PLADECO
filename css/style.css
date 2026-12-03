@@ -773,3 +773,15 @@ body {
 .turnstile-contenedor .cf-turnstile {
     max-width: 100%;
 }
+/* ======================================
+   EVITAR ZOOM AUTOMÁTICO EN MÓVILES
+====================================== */
+
+@media screen and (max-width: 768px) {
+    .pregunta input:not([type="radio"]):not([type="checkbox"]),
+    .pregunta textarea,
+    .pregunta select,
+    .campo-select {
+        font-size: 16px !important;
+    }
+}
