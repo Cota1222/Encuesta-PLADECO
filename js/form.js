@@ -188,6 +188,62 @@ function crearCampoPregunta(pregunta) {
     return contenedor;
 }
 
+// ======================================
+// LÍMITES DE CARACTERES POR PREGUNTA
+// ======================================
+
+const limitesCaracteres = {
+    P01: 30,
+    P02: 40,
+
+    C01: 150,
+    C02: 150,
+    C03: 150,
+    C04: 150,
+    C05: 150,
+    C07: 150,
+
+    P08: 250,
+    P09: 250,
+    P10: 250,
+
+    P11: 150,
+    P12: 150,
+    P13: 150,
+    P14: 150,
+    P15: 150,
+    P16: 150,
+    P17: 150,
+    P18: 150,
+    P19: 150,
+    P20: 150,
+    P21: 150
+};
+
+
+// ======================================
+// CONTADOR DE CARACTERES
+// ======================================
+
+function crearContadorCaracteres(campo, limite) {
+
+    campo.maxLength = limite;
+
+    const contador = document.createElement("div");
+
+    contador.className = "contador-caracteres";
+    contador.setAttribute("aria-live", "polite");
+
+    function actualizarContador() {
+        contador.textContent = `${campo.value.length} / ${limite} caracteres`;
+    }
+
+    campo.addEventListener("input", actualizarContador);
+
+    actualizarContador();
+
+    return contador;
+}
 
 // ======================================
 // CAMPO DE TEXTO
@@ -224,19 +280,31 @@ function crearTextArea(pregunta) {
     textarea.name = pregunta.id;
     textarea.className = "campo-texto-largo";
     textarea.rows = 4;
-    textarea.addEventListener("input", () => {
-    respuestasEncuesta[pregunta.id] = textarea.value;
-    actualizarEstadoError(pregunta.id);
-});
+
     textarea.value = respuestasEncuesta[pregunta.id] || "";
+
+    const limite = limitesCaracteres[pregunta.id];
+
+    if (limite) {
+        textarea.maxLength = limite;
+    }
 
     textarea.addEventListener("input", () => {
         respuestasEncuesta[pregunta.id] = textarea.value;
+        actualizarEstadoError(pregunta.id);
     });
 
-    return textarea;
-}
+    const grupo = document.createElement("div");
+    grupo.appendChild(textarea);
 
+    if (limite) {
+        grupo.appendChild(
+            crearContadorCaracteres(textarea, limite)
+        );
+    }
+
+    return grupo;
+}
 
 // ======================================
 // SELECTOR DESPLEGABLE
